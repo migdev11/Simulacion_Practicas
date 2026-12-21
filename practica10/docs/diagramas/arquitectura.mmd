@@ -1,0 +1,67 @@
+flowchart TB
+    subgraph ENTRY["Entrada"]
+        APP["app.py<br/>QApplication + MainWindow"]
+    end
+
+    subgraph UI["Capa de presentación · simulador/ui"]
+        WIN["window.py<br/>MainWindow<br/>navegación QStackedWidget"]
+        PAGES["pages/<br/>individual · comparison ·<br/>convergence · applications ·<br/>acceptance_rejection"]
+        COMP["components.py<br/>style.py<br/>widgets + QSS"]
+        TASKS["tasks.py<br/>JobRunner<br/>QThreadPool (1 job)"]
+        WIN --> PAGES
+        PAGES --> COMP
+        PAGES --> TASKS
+    end
+
+    subgraph SVC["Capa de servicios · simulador/services"]
+        SIM["simulation.py<br/>run_simulation · prepare_sampling"]
+        CMP["comparison.py<br/>run_all · tablas"]
+        CONV["convergence.py<br/>run_convergence"]
+        EXP["export.py<br/>CSV / PNG"]
+        INTERP["interpretation.py"]
+    end
+
+    subgraph DOMAIN["Dominio · simulador/core + distributions"]
+        CONTRACTS["core/contracts.py<br/>Protocol Distribution<br/>dataclasses de resultados"]
+        PARAMS["core/params.py<br/>validación"]
+        SEEDS["core/seeds.py<br/>SeedSequence + PCG64"]
+        REG["core/registry.py<br/>descubrimiento dinámico"]
+        DISTS["distributions/* x9<br/>uniform · beta · erlang ·<br/>triangular · exponential ·<br/>gamma · poisson · johnson · normal"]
+    end
+
+    subgraph SUPPORT["Soporte · sampling / stats / plots"]
+        AR["sampling/acceptance_rejection.py"]
+        STATS["stats/engine.py<br/>summarize · compare"]
+        PLOTS["plots/<br/>distribution_plot · convergence_plot<br/>grid · style"]
+    end
+
+    APP --> WIN
+    PAGES --> SIM
+    PAGES --> CMP
+    PAGES --> CONV
+    PAGES --> EXP
+    PAGES --> INTERP
+    PAGES --> REG
+    PAGES --> PLOTS
+
+    SIM --> CONTRACTS
+    SIM --> PARAMS
+    SIM --> SEEDS
+    SIM --> AR
+    SIM --> STATS
+    CMP --> SIM
+    CMP --> REG
+    CMP --> STATS
+    CONV --> SIM
+    CONV --> SEEDS
+    CONV --> STATS
+    EXP --> CMP
+    EXP --> PLOTS
+    INTERP --> STATS
+
+    REG --> DISTS
+    DISTS --> CONTRACTS
+    DISTS --> PARAMS
+    AR --> CONTRACTS
+    STATS --> CONTRACTS
+    PLOTS --> CONTRACTS

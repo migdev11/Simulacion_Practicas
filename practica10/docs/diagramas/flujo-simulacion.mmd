@@ -1,0 +1,29 @@
+sequenceDiagram
+    actor U as Usuario
+    participant P as Página (UI)
+    participant J as JobRunner (QThreadPool)
+    participant S as simulation.py
+    participant R as registry
+    participant D as Distribution
+    participant Se as seeds
+    participant A as acceptance_rejection
+    participant St as stats.engine
+
+    U->>P: configura params / n / semilla / método
+    P->>J: start(work, callback)
+    J->>S: run_simulation(dist, params, n, seed)
+    S->>S: validate_n / validate_seed
+    S->>D: validate(params)
+    S->>D: acceptance_envelope(params)  (si AR)
+    S->>Se: make_rng(seed, dist.id, stream)
+    alt Generación directa
+        S->>D: sample(params, n, rng)
+    else Aceptación-rechazo
+        S->>A: run(envelope, dist.logpdf, n, rng)
+        A-->>S: ARResult (muestras + tasas)
+    end
+    S->>D: theoretical_stats(params)
+    S->>St: summarize(samples)
+    S-->>J: SimulationResult
+    J-->>P: finished(result, error) [QueuedConnection]
+    P->>P: plots + interpret + export CSV/PNG
