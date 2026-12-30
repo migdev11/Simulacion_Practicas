@@ -1,306 +1,201 @@
-# Simulacion_Practicas
+# Prácticas de Simulación
 
-Repositorio académico con las prácticas de la asignatura **Simulación** (5.º ciclo, Carrera de Computación, Facultad de la Energía, las Industrias y los Recursos Naturales No Renovables — Universidad Nacional de Loja).
+Repositorio académico (e-portafolio) de la asignatura **Simulación** (5.º ciclo, Carrera de Computación, Facultad de la Energía, las Industrias y los Recursos Naturales No Renovables — Universidad Nacional de Loja).
 
-El proyecto reúne 10 prácticas que cubren modelos determinísticos/estocásticos, simulación de eventos discretos, generación de números pseudoaleatorios, pruebas estadísticas y métodos de Monte Carlo, implementadas principalmente en **Python** y **Java**.
+- **Autor:** Miguel Veintimilla (`migdev11`)
+- **Repositorio:** https://github.com/migdev11/Simulacion_Practicas (debe mantenerse **público** para revisión/evaluación).
+- **Alcance:** 10 prácticas (APE 1–10) con código fuente y evidencias PDF, implementadas en Python y/o Java.
 
-## Índice de prácticas
+## Resumen e-portafolio (rúbrica)
 
-| Práctica | Tema (según contenido del repo) | Stack | Punto de entrada / ejecución | Evidencia / doc. |
-|---|---|---|---|---|
-| [`practica1/`](./practica1/) | Simulación de posibilidad de lluvia (modelo por índice) | Python (NumPy, Matplotlib), MVC | `main.py` | [README](./practica1/README.md) · [PDF](./practica1/APE1_Veintimilla_Miguel.pdf) |
-| [`practica2/`](./practica2/) | Crecimiento poblacional (determinístico, discreto, estocástico, continuo/Euler) | Python (NumPy, Matplotlib) | `practica2/main.py` (subcarpeta anidada) | [README](./practica2/README.md) · [PDF](./practica2/APE2_Veintimilla_Miguel.pdf) |
-| [`practica3/`](./practica3/) | Simulación de líneas de espera M/M/1 (teórico vs. SimPy) | Python (SimPy, NumPy, Matplotlib) | `simul_lineas_espera/main.py` | [README](./practica3/simul_lineas_espera/README.md) · [PDF](./practica3/Veintimilla_Miguel_APE3.pdf) |
-| [`practica4/`](./practica4/) | Simulación epidemiológica SIR | Java 17 + Maven (JUnit 5 en pom) | `sir.Main` / JAR `target/sir-simulacion.jar` | [PDF](./practica4/APE4_Veintimilla_Miguel.docx.pdf) |
-| [`practica5/`](./practica5/) | Generador Congruencial Lineal (LCG) | Python + Java (MVC) | `python/main.py`, `java/src/Main.java` | [README](./practica5/README.md) · [PDF](./practica5/APE_5_Veintimilla.pdf) |
-| [`practica6/`](./practica6/) | LCG con pruebas Chi-cuadrado y Kolmogorov-Smirnov | Python + Java (MVC) | `python/main.py`, `java/src/Main.java` | [README](./practica6/README.md) · [PDF](./practica6/APE_%206_Veintimilla.pdf) |
-| [`practica7/`](./practica7/) | Estimación de π por método de Monte Carlo | Python + Java | `python/main.py`, `java/src/Main.java` | [PDF](./practica7/Veintimilla_Miguel_APE7-1.pdf) |
-| [`practica8/`](./practica8/) | Transformada inversa para distribución exponencial | Python (NumPy, Matplotlib) + Java | `python/main.py`, `java/src/Main.java` | [PDF](./practica8/APE_%208_Veintimilla.pdf) |
-| [`practica9/`](./practica9/) | Aceptación-rechazo de Von Neumann | Python (NumPy, Matplotlib) + Java | `python/main.py`, `java/src/Main.java` | [PDF](./practica9/APE_%209_Veintimilla.pdf) |
-| [`practica10/`](./practica10/) | Simulador de distribuciones de probabilidad (GUI) | Python 3.11+ (PySide6, NumPy, SciPy, Matplotlib, Pandas) | `app.py` | [README](./practica10/README.md) · [PDF](./practica10/APE10_Veintimilla_Miguel-1.pdf) |
+| Criterio | Estado observado en el repositorio | Nota de verificación |
+|---|---|---|
+| Orden y organización (10%) | Parcial | Carpetas `practica1`–`practica10` en minúsculas. Existen artefactos no fuente (`__pycache__`, `.class`, `bin/`, `target/`, `.venv/`, `.idea/`, `egg-info`). |
+| README bien documentado (20%) | Cumplido | Este README documenta estructura, requisitos y comandos basados en archivos reales. |
+| Comprobación de ejecución de APE al azar (70%) | Listo para verificación en vivo | Matriz de comandos y checklist incluidos. No se ejecutaron GUIs en esta auditoría; algunos comandos dependen de entorno gráfico/dependencias. |
+| Visibilidad pública | Pendiente de confirmar en GitHub | Remoto configurado: `origin` → `https://github.com/migdev11/Simulacion_Practicas.git`. |
 
-> Nota: las prácticas 4, 7, 8 y 9 no incluyen `README.md` propio; su descripción se infiere del código y del PDF adjunto.
+## Matriz de comprobación (APE 1–10)
 
-## Estructura del repositorio
+| APE | Carpeta | Tema (inferido) | Stack | Archivo principal | Evidencia | Comando de ejecución (desde la carpeta indicada) | Estado |
+|---|---|---|---|---|---|---|---|
+| 1 | [`practica1/`](./practica1/) | Posibilidad de lluvia (índice climático) | Python, NumPy, Matplotlib (MVC) | `main.py` | [README](./practica1/README.md) · [PDF](./practica1/APE1_Veintimilla_Miguel.pdf) | `cd practica1 && pip install numpy matplotlib && python main.py` | Verificable (CLI/gráfica) |
+| 2 | [`practica2/`](./practica2/) | Crecimiento poblacional (determinístico, discreto, estocástico, Euler) | Python, NumPy, Matplotlib | `practica2/main.py` *(subcarpeta anidada)* | [README](./practica2/README.md) · [PDF](./practica2/APE2_Veintimilla_Miguel.pdf) | `cd practica2/practica2 && pip install numpy matplotlib && python main.py` | Verificable; README interno menciona `simulador_interactivo.py` (no existe) |
+| 3 | [`practica3/simul_lineas_espera/`](./practica3/simul_lineas_espera/) | Cola M/M/1 (teórico vs. simulación) | Python, SimPy, NumPy, Matplotlib | `main.py` | [README](./practica3/simul_lineas_espera/README.md) · [PDF](./practica3/Veintimilla_Miguel_APE3.pdf) | `cd practica3/simul_lineas_espera && pip install -r requirements.txt && python main.py` | Verificable (CLI + animación + PNG) |
+| 4 | [`practica4/`](./practica4/) | Simulación epidemiológica SIR | Java 17, Maven | `src/main/java/sir/Main.java` | [README](./practica4/README.md) · [PDF](./practica4/APE4_Veintimilla_Miguel.docx.pdf) | `cd practica4 && java -jar target/sir-simulacion.jar` *(o compilar: `mvn -q -DskipTests package`)* | JAR presente en `target/`; `mvn` no estaba disponible en la auditoría local |
+| 5 | [`practica5/`](./practica5/) | Generador Congruencial Lineal (LCG) | Python + Java (MVC) | `python/main.py` / `java/src/Main.java` | [README](./practica5/README.md) · [PDF](./practica5/APE_5_Veintimilla.pdf) | Py: `cd practica5/python && python main.py` · Java: `cd practica5/java/src && javac model/LCGModel.java view/LCGView.java controller/LCGController.java Main.java && java Main` | Verificable; Python requiere `matplotlib` |
+| 6 | [`practica6/`](./practica6/) | LCG + pruebas Chi-cuadrado y KS | Python + Java (MVC) | `python/main.py` / `java/src/Main.java` | [README](./practica6/README.md) · [PDF](./practica6/APE_%206_Veintimilla.pdf) | Py: `cd practica6/python && pip install matplotlib && python main.py` · Java: `cd practica6/java/src && javac model/GeneradorLCG.java controller/PruebasEstadisticas.java view/Consola.java view/GraficadorKS.java Main.java && java Main` | Verificable (tablas + PNG KS) |
+| 7 | [`practica7/`](./practica7/) | Estimación de π por Monte Carlo | Python + Java | `python/main.py` / `java/src/Main.java` | [README](./practica7/README.md) · [PDF](./practica7/Veintimilla_Miguel_APE7-1.pdf) | Py: `cd practica7/python && pip install matplotlib && python main.py` · Java: `cd practica7/java/src && javac model/MonteCarloMath.java controller/ResultadoExperimento.java controller/ExperimentoController.java graficas/GraficarMonteCarlo.java Main.java && java Main` | Riesgo en vivo: Java abre ventanas `JFrame`; Python puede mostrar gráficos |
+| 8 | [`practica8/`](./practica8/) | Transformada inversa (distribución exponencial) | Python (NumPy, Matplotlib) + Java | `python/main.py` / `java/src/Main.java` | [README](./practica8/README.md) · [PDF](./practica8/APE_%208_Veintimilla.pdf) | Py: `cd practica8/python && pip install numpy matplotlib && python main.py` · Java: `cd practica8/java/src && javac model/*.java controller/*.java Main.java && java Main` | Verificable (CLI + PNG) |
+| 9 | [`practica9/`](./practica9/) | Aceptación-rechazo de Von Neumann | Python (NumPy, Matplotlib) + Java | `python/main.py` / `java/src/Main.java` | [README](./practica9/README.md) · [PDF](./practica9/APE_%209_Veintimilla.pdf) | Py: `cd practica9/python && pip install numpy matplotlib && python main.py` · Java: `cd practica9/java/src && javac model/*.java controller/*.java graficas/*.java Main.java && java Main` | Verificable (CLI + PNG) |
+| 10 | [`practica10/`](./practica10/) | Simulador de distribuciones de probabilidad (GUI) | Python 3.11+ (PySide6, NumPy, SciPy, Matplotlib, Pandas) | `app.py` | [README](./practica10/README.md) · [PDF](./practica10/APE10_Veintimilla_Miguel-1.pdf) | `cd practica10 && python -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]" && python app.py` | Mayor riesgo en vivo: GUI + dependencias pesadas + display Qt |
+
+## Comprobación rápida en defensa (APE al azar)
+
+Guía para que un evaluador elija cualquier práctica y la ejecute en vivo:
+
+1. **Seleccionar una APE al azar** (1–10) y abrir su carpeta desde la matriz.
+2. **Confirmar insumos**: existe el archivo principal, el PDF/README y la dependencia declarada.
+3. **Preparar entorno** (según stack):
+
+   ```bash
+   # Python (base)
+   python3 -m venv .venv
+   source .venv/bin/activate        # Linux/macOS
+   # .venv\Scripts\Activate.ps1     # Windows PowerShell
+   python -m pip install --upgrade pip
+   pip install numpy matplotlib
+   ```
+
+   - APE 3: usar `practica3/simul_lineas_espera/requirements.txt`.
+   - APE 10: `cd practica10 && pip install -e ".[dev]"` (incluye PySide6 y herramientas de prueba).
+   - Java: JDK 17+ (`java -version`, `javac -version`). APE 4: Maven o usar el JAR existente.
+
+4. **Ejecutar el comando de la matriz** desde el directorio indicado (varias prácticas usan rutas relativas para `graficas/` o `resultados/`).
+5. **Validar resultado esperado**:
+   - **CLI/tablas:** la ejecución termina sin traceback y muestra métricas/resultados en consola.
+   - **Archivos:** se generan/actualizan PNG en `graficas/` o CSV en `practica4/resultados/`.
+   - **APE 4 (arranque rápido):** `java -jar target/sir-simulacion.jar --help`.
+   - **APE 10 (smoke test sin abrir GUI):** `cd practica10 && python -m pytest -q` (con dependencias dev instaladas).
+
+**Recomendación de riesgo en defensa:** bajo (APE 4 JAR, 5, 6, 8, 9), medio (APE 1, 2, 3), alto (APE 7 por ventanas Java/matplotlib, APE 10 por GUI Qt y dependencias).
+
+## Arquitectura y orden del repositorio
 
 ```text
 Simulacion_Practicas/
 ├── README.md
-├── requirements.txt                         # Volcado de entorno (ver nota de dependencias)
-├── practica1/                               # Python MVC
-│   ├── main.py
-│   ├── modelo.py
-│   ├── vista.py
-│   ├── controlador.py
-│   ├── README.md
-│   └── APE1_Veintimilla_Miguel.pdf
+├── requirements.txt                         # Volcado de entorno de sistema (no mínimo del repo)
+├── practica1/                               # Python MVC: main.py, modelo/vista/controlador
 ├── practica2/
-│   ├── README.md
-│   ├── APE2_Veintimilla_Miguel.pdf
-│   └── practica2/                           # Código ejecutable (subcarpeta anidada)
-│       ├── main.py
-│       ├── deterministico.py
-│       ├── discreto.py
-│       ├── estocastico.py
-│       ├── modelo_continuo.py
-│       └── requirements.txt
+│   ├── README.md, APE2_*.pdf
+│   └── practica2/                           # Código ejecutable real (anidado)
 ├── practica3/
-│   ├── Veintimilla_Miguel_APE3.pdf
-│   └── simul_lineas_espera/
-│       ├── main.py
-│       ├── requirements.txt
-│       ├── README.md
-│       ├── model/ controller/ view/
-│       └── graficas/
-├── practica4/                               # Java + Maven
-│   ├── pom.xml
-│   ├── src/main/java/sir/...
-│   ├── resultados/
-│   └── APE4_Veintimilla_Miguel.docx.pdf
-├── practica5/                               # Python + Java
-│   ├── README.md
-│   ├── python/{main.py,model,view,controller,graficas}/
-│   └── java/src/{Main.java,model,view,controller}/
-├── practica6/                               # Python + Java
-│   ├── README.md
-│   ├── python/{main.py,model,controller,view,graficas}/
-│   └── java/src/{Main.java,model,controller,view}/
-├── practica7/                               # Python + Java
-│   ├── python/{main.py,model,controller,graficas}/
-│   └── java/src/{Main.java,model,controller,graficas}/
-├── practica8/                               # Python + Java
-│   ├── python/{main.py,model,controller,graficas}/
-│   └── java/src/{Main.java,model,controller,graficas}/
-├── practica9/                               # Python + Java
-│   ├── python/{main.py,model,controller,graficas}/
-│   └── java/src/{Main.java,model,controller,graficas}/
-└── practica10/                              # Python GUI (paquete)
-    ├── app.py
-    ├── pyproject.toml
-    ├── requirements.txt
-    ├── simulador/
-    ├── tests/
-    ├── docs/
-    └── README.md
+│   └── simul_lineas_espera/                 # main.py, model/controller/view, graficas/
+├── practica4/                               # Java Maven: pom.xml, src/main/java/sir/, resultados/
+├── practica5/                               # Python + Java (MVC)
+├── practica6/                               # Python + Java (MVC)
+├── practica7/                               # Python + Java (Monte Carlo)
+├── practica8/                               # Python + Java (transformada inversa)
+├── practica9/                               # Python + Java (aceptación-rechazo)
+└── practica10/                              # app.py, simulador/, tests/, docs/, pyproject.toml
 ```
 
-Los directorios `__pycache__/`, `bin/`, `target/`, `.venv/`, `.idea/` y archivos `.class` pueden aparecer como artefactos locales/compilados; no son necesarios para entender el código fuente.
+- **Convención:** carpetas de práctica en minúsculas (`practica1`–`practica10`).
+- **Nota de orden:** hay artefactos locales/compilados que no son código fuente (`.idea/`, `__pycache__/`, `*.pyc`, `*.class`, `bin/`, `target/`, `.venv/`, `practica10_simulador.egg-info/`). Conviene evitar incluirlos en entregas limpias.
+- **Estructura atípica detectada:** `practica2` tiene el código ejecutable en `practica2/practica2/`.
 
-## Requisitos
+## Requisitos y configuración de entornos
 
 ### Python
 
-- Python 3 instalado (la práctica 10 declara `>=3.11`; las demás no fijan versión en configuración).
+- Python 3 instalado. La práctica 10 declara `>=3.11` en `pyproject.toml`; el resto no fija versión en configuración.
 - `pip` y `venv`.
 
-Dependencias mínimas observadas por práctica:
+Dependencias mínimas observadas por código:
 
-| Práctica | Dependencias Python observadas |
+| Práctica | Dependencias Python |
 |---|---|
-| 1 | `numpy`, `matplotlib` |
-| 2 | `numpy`, `matplotlib` |
-| 3 | `simpy`, `numpy`, `matplotlib` (ver `simul_lineas_espera/requirements.txt`) |
-| 5 | `matplotlib` |
-| 6 | `matplotlib` |
-| 7 | `matplotlib` |
-| 8 | `numpy`, `matplotlib` |
-| 9 | `numpy`, `matplotlib` |
-| 10 | ver `pyproject.toml` / `requirements.txt` (`numpy`, `scipy`, `matplotlib`, `pandas`, `PySide6-Essentials`) |
+| 1, 2, 5, 6, 7 | `matplotlib` (`numpy` también en 1, 2) |
+| 3 | `simpy`, `numpy`, `matplotlib` (`practica3/simul_lineas_espera/requirements.txt`) |
+| 8, 9 | `numpy`, `matplotlib` |
+| 10 | `numpy`, `scipy`, `matplotlib`, `pandas`, `PySide6-Essentials` (+ `pytest`, `ruff` en dev) |
 
-> **Nota sobre `requirements.txt`:** el archivo `requirements.txt` de la raíz (y copias en `practica1/` y `practica2/practica2/`) contiene paquetes de un entorno de sistema Ubuntu y no es un listado mínimo del repositorio. Para ejecutar las prácticas, instala solo las dependencias indicadas arriba o usa el `requirements.txt`/`pyproject.toml` específico de `practica3` y `practica10`.
+> **Nota:** `requirements.txt` de raíz, `practica1/` y `practica2/practica2/` son idénticos y contienen paquetes de un entorno de sistema Ubuntu; no se recomiendan como instalación mínima. Usar las dependencias por práctica o los manifiestos de `practica3` y `practica10`.
 
 ### Java
 
-- JDK 17+ (la práctica 4 compila con `maven.compiler.release=17`).
-- Maven 3.9+ para la práctica 4.
-- Para prácticas 5–9, compilación directa con `javac`/`java` desde el directorio `java/src`.
+- JDK 17+ (práctica 4 compila con `maven.compiler.release=17`).
+- Maven 3.9+ para compilar/empaquetar práctica 4.
+- Prácticas 5–9: compilación directa con `javac` desde `java/src`.
 
-## Configuración de entorno (recomendado)
+## Guía rápida de ejecución
 
-Crear un entorno virtual por práctica (o uno general) evita conflictos de dependencias:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate        # Linux/macOS
-# .venv\Scripts\Activate.ps1     # Windows PowerShell
-python -m pip install --upgrade pip
-```
-
-Ejemplo para instalar dependencias comunes de las prácticas Python 1–9:
-
-```bash
-pip install numpy matplotlib scipy simpy
-```
-
-Para la práctica 10, usar su configuración de paquete:
-
-```bash
-cd practica10
-pip install -e ".[dev]"          # o: pip install -r requirements.txt
-```
-
-## Guía de ejecución
-
-Ejecuta cada práctica desde su directorio de trabajo indicado (algunas usan rutas relativas para guardar gráficas o cargar módulos).
-
-### Práctica 1 — Posibilidad de lluvia
-
+### APE 1 — Posibilidad de lluvia
 ```bash
 cd practica1
 pip install numpy matplotlib
 python main.py
 ```
 
-### Práctica 2 — Crecimiento poblacional
-
+### APE 2 — Crecimiento poblacional
 ```bash
 cd practica2/practica2
 pip install numpy matplotlib
 python main.py
+# Modelo individual: python deterministico.py
 ```
 
-Modelo individual (ejemplo):
-
-```bash
-python deterministico.py
-```
-
-### Práctica 3 — Cola M/M/1
-
+### APE 3 — Cola M/M/1
 ```bash
 cd practica3/simul_lineas_espera
-python -m venv .venv
-source .venv/bin/activate
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python main.py
 ```
 
-La simulación imprime tablas en consola, anima el escenario y guarda gráficas en `graficas/`.
-
-### Práctica 4 — Simulación SIR (Java/Maven)
-
+### APE 4 — Simulación SIR (Java/Maven)
 ```bash
 cd practica4
 mvn -q -DskipTests package
 java -jar target/sir-simulacion.jar
+# Opciones: --salida resultados/resultados_java.csv | --help
 ```
 
-Opciones (según `Main.java`):
-
+### APE 5 — LCG
 ```bash
-java -jar target/sir-simulacion.jar --salida resultados/resultados_java.csv
-java -jar target/sir-simulacion.jar --help
+cd practica5/python && python main.py
+cd ../java/src && javac model/LCGModel.java view/LCGView.java controller/LCGController.java Main.java && java Main
 ```
 
-Parámetros de simulación: editar `src/main/java/sir/model/ParametrosSimulacion.java` y recompilar.
-
-### Práctica 5 — LCG
-
+### APE 6 — LCG + Chi-cuadrado / KS
 ```bash
-# Python
-cd practica5/python
-python main.py
-
-# Java
-cd ../java/src
-javac model/LCGModel.java view/LCGView.java controller/LCGController.java Main.java
-java Main
+cd practica6/python && pip install matplotlib && python main.py
+cd ../java/src && javac model/GeneradorLCG.java controller/PruebasEstadisticas.java view/Consola.java view/GraficadorKS.java Main.java && java Main
 ```
 
-### Práctica 6 — LCG + pruebas estadísticas
-
+### APE 7 — Monte Carlo (π)
 ```bash
-# Python
-cd practica6/python
-pip install matplotlib
-python main.py
-
-# Java
-cd ../java/src
-javac model/GeneradorLCG.java controller/PruebasEstadisticas.java view/Consola.java view/GraficadorKS.java Main.java
-java Main
+cd practica7/python && pip install matplotlib && python main.py
+cd ../java/src && javac model/MonteCarloMath.java controller/ResultadoExperimento.java controller/ExperimentoController.java graficas/GraficarMonteCarlo.java Main.java && java Main
 ```
 
-### Práctica 7 — Monte Carlo (π)
-
+### APE 8 — Transformada inversa
 ```bash
-# Python
-cd practica7/python
-pip install matplotlib
-python main.py
-
-# Java (abre ventanas Swing y guarda PNG en graficas/)
-cd ../java/src
-javac model/MonteCarloMath.java controller/ResultadoExperimento.java controller/ExperimentoController.java graficas/GraficarMonteCarlo.java Main.java
-java Main
+cd practica8/python && pip install numpy matplotlib && python main.py
+cd ../java/src && javac model/*.java controller/*.java Main.java && java Main
 ```
 
-### Práctica 8 — Transformada inversa
-
+### APE 9 — Aceptación-rechazo
 ```bash
-# Python
-cd practica8/python
-pip install numpy matplotlib
-python main.py
-
-# Java
-cd ../java/src
-javac model/*.java controller/*.java Main.java
-java Main
+cd practica9/python && pip install numpy matplotlib && python main.py
+cd ../java/src && javac model/*.java controller/*.java graficas/*.java Main.java && java Main
 ```
 
-### Práctica 9 — Aceptación-rechazo
-
-```bash
-# Python
-cd practica9/python
-pip install numpy matplotlib
-python main.py
-
-# Java
-cd ../java/src
-javac model/*.java controller/*.java graficas/*.java Main.java
-java Main
-```
-
-### Práctica 10 — Simulador de distribuciones (GUI)
-
+### APE 10 — Simulador de distribuciones (GUI)
 ```bash
 cd practica10
 python -m venv .venv
 source .venv/bin/activate        # Linux/macOS
-# .\.venv\Scripts\Activate.ps1   # Windows PowerShell
 pip install -e ".[dev]"
 python app.py
+# Pruebas: python -m pytest -q
 ```
 
-Pruebas (desde `practica10/`):
+## Reproducibilidad y trazabilidad
 
-```bash
-python -m pytest -q
-python -m ruff check .
-python -m ruff format --check .
-```
+- **Semillas/parámetros fijos:** práctica 3 usa semilla `42` y `tiempo_simulacion=10000`; práctica 5 usa semilla inicial `12345` y parámetros LCG fijos; prácticas 7–9 usan tamaños de muestra predefinidos. Ver `main`/modelo de cada práctica antes de modificar resultados.
+- **Evidencias:** cada APE incluye PDF de reporte en su carpeta; la práctica 10 incluye `docs/` y pruebas automatizadas.
+- **Salidas:** gráficas en carpetas `graficas/`; práctica 4 exporta CSV en `resultados/`.
+- **Rutas relativas:** ejecutar desde el directorio indicado en cada comando.
+- **Enlaces relativos:** la documentación enlaza a archivos/carpetas existentes en este repositorio.
 
-## Convenciones y reproducibilidad
+## Autoría y uso académico
 
-- **Estructura:** la mayoría de prácticas separa lógica en `model`/`controller`/`view` (o carpetas equivalentes). Las implementaciones 5–9 incluyen versiones paralelas en Python y Java.
-- **Semillas y parámetros:** algunas prácticas fijan semillas/parámetros en código para reproducibilidad (p. ej. semilla 42 en práctica 3, parámetros LCG en prácticas 5–6, tamaños de muestra en 7–9). Revisar el `main`/modelo correspondiente antes de modificar resultados.
-- **Salidas:** las gráficas se guardan en carpetas `graficas/` dentro de cada práctica; la práctica 4 exporta CSV en `resultados/`.
-- **Evidencias:** cada práctica incluye un PDF de entrega/reporte (`APE*.pdf`) como evidencia académica.
-- **Nombres de carpetas:** el repositorio usa la convención `practicaN` (minúsculas, sin espacios).
+Trabajo académico de Miguel Veintimilla (`migdev11`) para la asignatura Simulación — UNL. La práctica 10 incluye coautores en su README (Jostin Vasquez, Gyna Yupanqui, Ismael Gonzalez, Miguel Veintimilla, Richard Cajas).
 
-## Autoría
+No se encontró archivo `LICENSE` en la raíz; uso previsto académico/educativo.
 
-- **Autor:** Miguel Veintimilla (`migdev11`)
-- **Contexto:** prácticas académicas de la asignatura Simulación — Universidad Nacional de Loja.
+## Declaración de asistencia de IA
 
-La práctica 10 incluye en su README autores adicionales del trabajo grupal: Jostin Vasquez, Gyna Yupanqui, Ismael Gonzalez, Miguel Veintimilla y Richard Cajas.
-
-## Uso y licencia
-
-No se encontró un archivo `LICENSE` en la raíz del repositorio. El contenido se presenta con fines académicos y educativos; para reutilización o distribución, consultar al autor.
-
-## Declaración de uso de IA
-
-Este README fue redactado con asistencia de una herramienta de IA a partir del análisis del contenido real del repositorio (estructura de carpetas, código fuente, READMEs internos y archivos de configuración). Los comandos y descripciones deben validarse en el entorno local antes de usarse en entrega formal.
+Este README fue redactado con asistencia de IA a partir de inspección local del repositorio (estructura, código, READMEs internos, `pom.xml`, `pyproject.toml`, requirements y PDFs presentes). Los comandos y la visibilidad pública del repositorio deben validarse por el autor/evaluador antes de la defensa.
