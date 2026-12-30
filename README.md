@@ -3,18 +3,9 @@
 Repositorio académico (e-portafolio) de la asignatura **Simulación** (5.º ciclo, Carrera de Computación, Facultad de la Energía, las Industrias y los Recursos Naturales No Renovables — Universidad Nacional de Loja).
 
 - **Autor:** Miguel Veintimilla (`migdev11`)
-- **Repositorio:** https://github.com/migdev11/Simulacion_Practicas (debe mantenerse **público** para revisión/evaluación).
+- **Repositorio:** https://github.com/migdev11/Simulacion_Practicas
 - **Alcance:** 10 prácticas (APE 1–10) con código fuente y evidencias PDF, implementadas en Python y/o Java.
-
-## Resumen e-portafolio (rúbrica)
-
-| Criterio | Estado observado en el repositorio | Nota de verificación |
-|---|---|---|
-| Orden y organización (10%) | Parcial | Carpetas `practica1`–`practica10` en minúsculas. Existen artefactos no fuente (`__pycache__`, `.class`, `bin/`, `target/`, `.venv/`, `.idea/`, `egg-info`). |
-| README bien documentado (20%) | Cumplido | Este README documenta estructura, requisitos y comandos basados en archivos reales. |
-| Comprobación de ejecución de APE al azar (70%) | Listo para verificación en vivo | Matriz de comandos y checklist incluidos. No se ejecutaron GUIs en esta auditoría; algunos comandos dependen de entorno gráfico/dependencias. |
-| Visibilidad pública | Pendiente de confirmar en GitHub | Remoto configurado: `origin` → `https://github.com/migdev11/Simulacion_Practicas.git`. |
-
+- 
 ## Matriz de comprobación (APE 1–10)
 
 | APE | Carpeta | Tema (inferido) | Stack | Archivo principal | Evidencia | Comando de ejecución (desde la carpeta indicada) | Estado |
@@ -198,4 +189,5 @@ No se encontró archivo `LICENSE` en la raíz; uso previsto académico/educativo
 
 ## Declaración de asistencia de IA
 
-Este README fue redactado con asistencia de IA a partir de inspección local del repositorio (estructura, código, READMEs internos, `pom.xml`, `pyproject.toml`, requirements y PDFs presentes). Los comandos y la visibilidad pública del repositorio deben validarse por el autor/evaluador antes de la defensa.
+Este README fue redactado con asistencia de IA a partir de inspección local del repositorio (estructura, código, READMEs internos, `pom.xml`, `pyproject.toml`, requirements y PDFs presentes).
+
